@@ -16,11 +16,10 @@ import java.io.Serializable;
 public class Nave implements Serializable{
     
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "nombre_id")
     private String nombre;
     
-    @Column(name = "mdoelo", length = 50)
+    @Column(name = "modelo", length = 50)
     private String modelo;
     
     @Column(name = "capacidad_pasajeros")

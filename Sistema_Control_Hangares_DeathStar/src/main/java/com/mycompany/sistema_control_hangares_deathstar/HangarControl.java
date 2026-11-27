@@ -2,8 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package clases;
+package com.mycompany.sistema_control_hangares_deathstar;
 
+import clases.Nave;
 import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
@@ -18,6 +19,7 @@ public class HangarControl {
     Scanner sc = new Scanner(System.in);
     
     public void registrarNuevaNave()throws IOException{
+        
         System.out.println("Inserta nombre de la nueva nave: ");
         String nuevoNombre = sc.nextLine();
         
