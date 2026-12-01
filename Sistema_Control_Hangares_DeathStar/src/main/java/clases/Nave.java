@@ -4,8 +4,13 @@
  */
 package clases;
 
-import jakarta.persistence.*;
-import java.io.Serializable;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /**
  *
  * @author DAM2P
@@ -13,112 +18,80 @@ import java.io.Serializable;
 
 @Entity
 @Table(name = "naves")
-public class Nave implements Serializable{
-    
+public class Nave {
+
     @Id
-    @Column(name = "nombre_id")
-    private String nombre;
-    
-    @Column(name = "modelo", length = 50)
-    private String modelo;
-    
-    @Column(name = "capacidad_pasajeros")
-    private int capacidadPasajeros;
-    
-    @Column(name = "estado_sistema", length = 20)
-    private String estadoSistema;
-    
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "planeta_id", foreignKey = @ForeignKey(name = "FK_NAVE_PLANETA"))
-    private Planeta planeta;
+    @Column(name = "id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
-    
-    public Nave() {}
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre;   
 
-    public Nave(String nombre, String modelo, int capacidadPasajeros, String estadoSistema) {
-        this.nombre = nombre;
-        this.modelo = modelo;
-        this.capacidadPasajeros = capacidadPasajeros;
-        this.estadoSistema = estadoSistema;
+    @Column(name = "modelo", nullable = false, length = 50)
+    private String modelo; 
+
+    @Column(name = "capacidad", nullable = false)
+    private int capacidad;   
+
+    @Column(name = "estado", nullable = false)
+    private String estado;  
+
+    // Hibernate necesita un constructor vacio
+    public Nave() {
     }
 
-    
-    
-    
-    /**
-     * @return the nombre
-     */
+    public Nave(String nombre, String modelo, int capacidad, String estado) {
+        this.nombre = nombre;
+        this.modelo = modelo;
+        this.capacidad = capacidad;
+        this.estado = estado;
+    }
+
+    // Getters y setters
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public String getNombre() {
         return nombre;
     }
 
-    /**
-     * @param nombre the nombre to set
-     */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
-    /**
-     * @return the modelo
-     */
     public String getModelo() {
         return modelo;
     }
 
-    /**
-     * @param modelo the modelo to set
-     */
     public void setModelo(String modelo) {
         this.modelo = modelo;
     }
 
-    /**
-     * @return the capacidadPasajeros
-     */
-    public int getCapacidadPasajeros() {
-        return capacidadPasajeros;
+    public int getCapacidad() {
+        return capacidad;
     }
 
-    /**
-     * @param capacidadPasajeros the capacidadPasajeros to set
-     */
-    public void setCapacidadPasajeros(int capacidadPasajeros) {
-        this.capacidadPasajeros = capacidadPasajeros;
+    public void setCapacidad(int capacidad) {
+        this.capacidad = capacidad;
     }
 
-    /**
-     * @return the estadoSistema
-     */
-    public String getEstadoSistema() {
-        return estadoSistema;
+    public String getEstado() {
+        return estado;
     }
 
-    /**
-     * @param estadoSistema the estadoSistema to set
-     */
-    public void setEstadoSistema(String estadoSistema) {
-        this.estadoSistema = estadoSistema;
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
-    
-    
-    
+
     @Override
-    public String toString(){
-        return "Nombre: " + nombre + " (" + modelo + ") | Estado: " + estadoSistema + " | Capacidad: " + capacidadPasajeros;
-    }
-
-    /**
-     * @return the planetaOrigen
-     */
-    public Planeta getPlanetaOrigen() {
-        return planeta;
-    }
-
-    /**
-     * @param planetaOrigen the planetaOrigen to set
-     */
-    public void setPlanetaOrigen(Planeta planetaOrigen) {
-        this.planeta = planeta;
+    public String toString() {
+        return "Nave [id=" + id + ", nombre=" + nombre + ", modelo=" + modelo
+                + ", capacidad=" + capacidad + ", estado=" + estado + "]";
     }
 }
