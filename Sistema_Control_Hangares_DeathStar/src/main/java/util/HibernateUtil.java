@@ -4,6 +4,7 @@
  */
 package util;
 
+import org.hibernate.HibernateException;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 /**
@@ -12,25 +13,25 @@ import org.hibernate.cfg.Configuration;
  */
 public class HibernateUtil {
     
-    private static final SessionFactory sessionFactory;
+    private static final SessionFactory sessionFactory = construir();
     
     
-    static{
+    private static SessionFactory construir(){
         try {
-            sessionFactory = new Configuration().configure().buildSessionFactory();
-            System.out.println("SessionFactory inicializada correctamente");
+            return new Configuration().configure().buildSessionFactory();
             
-        } catch (Throwable ex) {
+        } catch (HibernateException ex) {
             System.err.println("Fallo al inicializar SessionFactory de Hibernate");
             throw new ExceptionInInitializerError(ex);
         }
     }
     
+    
     public static SessionFactory getSessionFactory(){
         return sessionFactory;
     }
     
-    public static void shutdown(){
+    public static void cerrar(){
         if(sessionFactory != null && !sessionFactory.isClosed())
             sessionFactory.close();
         

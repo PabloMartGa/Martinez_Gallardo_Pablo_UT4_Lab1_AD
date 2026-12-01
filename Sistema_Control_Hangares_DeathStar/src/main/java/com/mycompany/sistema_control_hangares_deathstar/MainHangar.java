@@ -49,6 +49,9 @@ public class MainHangar {
             System.err.println("Error al registrar el astillero, rollback realizado: " + e.getMessage());
             return;
         }
+        
+        HibernateUtil.shutdown();
+        
         // ---------- SESIÓN 2: sesión limpia, recuperar y recorrer el grafo ----------
         System.out.println("\n=== 2. Manifiesto del astillero ===");
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
