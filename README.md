@@ -24,12 +24,12 @@ hangares
 ├── pom.xml
 └── src/main
     ├──clases
-    │   ├── Nave.java
+    │   └── Nave.java
     ├── java/com
     │   ├── HangarControl.java
     │   └── MainHangar.java
     ├── util
-    │   ├── HibernateUtil.java
+    │   └── HibernateUtil.java
     └── resources
         └── hibernate.cfg.xml
 ```
